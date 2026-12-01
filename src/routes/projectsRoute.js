@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -15,6 +14,11 @@ import {
     requireLogin,
     requireRole
 } from "../controllers/users.js";
+
+import {
+    processAddVolunteer,
+    processRemoveVolunteer
+} from "../controllers/volunteersController.js";
 
 const router = express.Router();
 
@@ -55,9 +59,22 @@ router.post(
     processEditProjectForm
 );
 
+// Volunteer for a project - Logged-in users only
+router.post(
+    "/:id/volunteer",
+    requireLogin,
+    processAddVolunteer
+);
+
+// Withdraw from a project - Logged-in users only
+router.post(
+    "/:id/unvolunteer",
+    requireLogin,
+    processRemoveVolunteer
+);
+
 // Display an individual project - Public
 router.get("/:id", buildProjectById);
 
 export default router;
-
 

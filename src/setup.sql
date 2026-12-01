@@ -5,6 +5,7 @@
 -- =========================================
 
 -- Drop existing tables in dependency order
+DROP TABLE IF EXISTS project_volunteers;
 DROP TABLE IF EXISTS project_categories;
 DROP TABLE IF EXISTS projects;
 DROP TABLE IF EXISTS categories;
@@ -311,3 +312,20 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- =========================================
+-- W06 VOLUNTEERING FEATURE
+-- =========================================
+
+-- PROJECT_VOLUNTEERS JUNCTION TABLE
+
+CREATE TABLE IF NOT EXISTS project_volunteers (
+    user_id INTEGER NOT NULL
+        REFERENCES users(user_id) ON DELETE CASCADE,
+
+    project_id INTEGER NOT NULL
+        REFERENCES projects(project_id) ON DELETE CASCADE,
+
+    volunteered_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (user_id, project_id)
+);

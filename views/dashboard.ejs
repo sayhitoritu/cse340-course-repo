@@ -23,25 +23,74 @@
                 <%= role || 'Unassigned' %>
             </p>
 
-            <% if (isAdmin) { %>
+            <hr>
 
-                <hr>
+            <h2>My Volunteered Projects</h2>
 
-                <h2>Administration</h2>
-
-                <p>View registered users and their assigned roles.</p>
+            <% if (volunteeredProjects.length> 0) { %>
 
                 <p>
-                    <a href="/users">View Registered Users</a>
+                    Total volunteered projects:
+                    <strong>
+                        <%= volunteeredProjects.length %>
+                    </strong>
                 </p>
 
-                <% } %>
+                <ul class="volunteered-projects">
 
-                    <hr>
+                    <% volunteeredProjects.forEach(project=> { %>
 
-                    <p><a href="/">Back to Home</a></p>
+                        <li>
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.name %>
+                            </a>
 
-                    <p><a href="/logout">Logout</a></p>
+                            <form action="/projects/<%= project.project_id %>/unvolunteer" method="POST">
+
+                                <input type="hidden" name="source" value="dashboard">
+
+                                <button type="submit" class="button">
+                                    Withdraw from Project
+                                </button>
+
+                            </form>
+                        </li>
+
+                        <% }); %>
+
+                </ul>
+
+                <% } else { %>
+
+                    <p>You have not volunteered for any projects yet.</p>
+
+                    <% } %>
+
+                        <p>
+                            <a href="/projects" class="button">
+                                Browse Service Projects
+                            </a>
+                        </p>
+
+                        <% if (isAdmin) { %>
+
+                            <hr>
+
+                            <h2>Administration</h2>
+
+                            <p>View registered users and their assigned roles.</p>
+
+                            <p>
+                                <a href="/users">View Registered Users</a>
+                            </p>
+
+                            <% } %>
+
+                                <hr>
+
+                                <p><a href="/">Back to Home</a></p>
+
+                                <p><a href="/logout">Logout</a></p>
 
         </article>
     </section>
